@@ -1,0 +1,111 @@
+{% extends 'histoire/base.html' %}
+
+{% block title %}
+Mes histoires
+{% endblock %}
+
+
+{% block content %}
+
+<div class="container">
+
+
+    <div class="header-page">
+
+        <h1>
+            📌 Mes histoires
+        </h1>
+
+
+        <a href="{% url 'creer_histoire' %}" class="btn-principal">
+            ✍️ Nouvelle histoire
+        </a>
+
+
+    </div>
+
+
+
+    {% if histoires %}
+
+
+        {% for histoire in histoires %}
+
+
+        <div class="card-histoire">
+
+
+            <h2>
+                {{ histoire.titre }}
+            </h2>
+
+
+            <p class="description">
+
+                {{ histoire.description|truncatewords:30 }}
+
+            </p>
+
+
+
+            <p class="date">
+
+                Créée le :
+                {{ histoire.date_creation|date:"d/m/Y" }}
+
+            </p>
+
+
+
+            <a href="{% url 'detail_histoire' histoire.id %}"
+               class="btn-principal">
+
+                📖 Voir
+
+            </a>
+
+
+
+        </div>
+
+
+
+        {% endfor %}
+
+
+
+    {% else %}
+
+
+
+        <div class="card-histoire">
+
+            <h3>
+                Vous n'avez aucune histoire.
+            </h3>
+
+
+            <p>
+                Commencez par créer votre première histoire.
+            </p>
+
+
+            <a href="{% url 'creer_histoire' %}" class="btn-principal">
+
+                Créer maintenant
+
+            </a>
+
+
+        </div>
+
+
+
+    {% endif %}
+
+
+
+</div>
+
+
+{% endblock %}

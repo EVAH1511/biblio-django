@@ -1,0 +1,40 @@
+{% extends 'histoire/base.html' %}
+
+{% block title %}
+Créer une histoire
+{% endblock %}
+
+
+{% block content %}
+
+<div class="container">
+
+    <div class="form-card">
+
+        <h1>
+            ✍️ Créer une nouvelle histoire
+        </h1>
+
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+
+            {{ form.as_p }}
+
+
+            <button type="submit" class="btn-principal">
+                Publier l'histoire
+            </button>
+
+
+        </form>
+
+
+    </div>
+
+</div>
+
+
+{% endblock %}

@@ -1,0 +1,117 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+    <title>
+        {% block title %}
+        Biblio
+        {% endblock %}
+    </title>
+
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+
+<body>
+
+
+<header class="navbar">
+
+
+    <a href="{% url 'liste_histoires' %}" class="logo">
+
+        📚 Biblio
+
+    </a>
+
+
+
+    <nav class="nav-links">
+
+
+        <a href="{% url 'liste_histoires' %}">
+            Accueil
+        </a>
+
+
+
+        {% if user.is_authenticated %}
+
+
+            <a href="{% url 'creer_histoire' %}">
+                ✍️ Créer
+            </a>
+
+
+            <a href="{% url 'mes_histoires' %}">
+                📌 Mes histoires
+            </a>
+
+
+            <a href="{% url 'logout' %}">
+                🚪 Déconnexion
+            </a>
+
+
+        {% else %}
+
+
+            <a href="{% url 'login' %}">
+                🔐 Connexion
+            </a>
+
+
+            <a href="{% url 'inscription' %}">
+                📝 Inscription
+            </a>
+
+
+        {% endif %}
+
+
+
+    </nav>
+
+
+</header>
+
+
+
+
+<main>
+
+
+    {% block content %}
+
+    {% endblock %}
+
+
+</main>
+
+
+
+<footer class="footer">
+
+
+    <p>
+        © Biblio - Partage d'histoires
+    </p>
+
+
+</footer>
+
+
+
+</body>
+
+</html>

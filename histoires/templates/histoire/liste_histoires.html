@@ -1,0 +1,112 @@
+{% extends 'histoire/base.html' %}
+
+{% block title %}
+Les histoires
+{% endblock %}
+
+
+{% block content %}
+
+
+<div class="container">
+
+
+    <div class="header-page"></div>
+
+        <h1>
+            📚 Toutes les histoires
+        </h1>
+
+
+        {% if user.is_authenticated %}
+
+        <a href="{% url 'creer_histoire' %}" class="btn-principal">
+            ✍️ Créer une histoire
+        </a>
+
+        {% endif %}
+
+
+    </div>
+
+
+
+
+
+    {% if histoires %}
+
+
+        {% for histoire in histoires %}
+
+
+        <div class="card-histoire">
+
+
+            <h2>
+                {{ histoire.titre }}
+            </h2>
+
+
+
+            <p class="description">
+
+                {{ histoire.description|truncatewords:30 }}
+
+            </p>
+
+
+
+            <p class="date">
+
+                Créée le :
+                {{ histoire.date_creation|date:"d/m/Y" }}
+
+            </p>
+
+
+
+
+            <a href="{% url 'detail_histoire' histoire.id %}" 
+               class="btn-principal">
+
+                📖 Lire l'histoire
+
+            </a>
+
+
+
+        </div>
+
+
+
+        {% endfor %}
+
+
+
+    {% else %}
+
+
+
+        <div class="card-histoire">
+
+            <h3>
+                Aucune histoire disponible
+            </h3>
+
+            <p>
+                Soyez le premier à créer une histoire.
+            </p>
+
+
+        </div>
+
+
+
+    {% endif %}
+
+
+
+</div>
+
+
+{% endblock %}

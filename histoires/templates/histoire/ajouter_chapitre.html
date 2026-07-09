@@ -1,0 +1,69 @@
+{% extends "histoire/base.html" %}
+
+
+{% block title %}
+Ajouter un chapitre
+{% endblock %}
+
+
+
+{% block content %}
+
+
+<div class="auth-container">
+
+
+    <div class="auth-card">
+
+
+        <h1>
+            📖 Ajouter un chapitre
+        </h1>
+
+
+        <p>
+            Histoire :
+            <strong>
+                {{ histoire.titre }}
+            </strong>
+        </p>
+
+
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+
+            {{ form.as_p }}
+
+
+
+            <button type="submit" class="btn-principal">
+                Publier le chapitre
+            </button>
+
+
+        </form>
+
+
+
+        <div class="auth-footer">
+
+
+            <a href="{% url 'detail_histoire' histoire.id %}">
+                ← Retour à l'histoire
+            </a>
+
+
+        </div>
+
+
+
+    </div>
+
+
+</div>
+
+
+{% endblock %}
