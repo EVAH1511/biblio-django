@@ -1,117 +1,45 @@
 {% load static %}
-
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-
-    <title>
-        {% block title %}
-        Biblio
-        {% endblock %}
-    </title>
-
-
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
-
+    <title>{% block title %}Ma Bibliothèque d'Histoires{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'histoires/css/style.css' %}">
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
 </head>
-
-
 <body>
 
-
 <header class="navbar">
-
-
-    <a href="{% url 'liste_histoires' %}" class="logo">
-
-        📚 Biblio
-
-    </a>
-
-
-
-    <nav class="nav-links">
-
-
-        <a href="{% url 'liste_histoires' %}">
-            Accueil
-        </a>
-
-
-
+    <div class="logo">📖 Ma Bibliothèque</div>
+    <nav>
+        <!-- Utilisation correcte du namespace de l'application histoires -->
+        <a href="{% url 'histoires:liste_histoires' %}">Accueil</a>
+        <a href="{% url 'histoires:creer_histoire' %}">Créer une histoire</a>
+        
         {% if user.is_authenticated %}
-
-
-            <a href="{% url 'creer_histoire' %}">
-                ✍️ Créer
-            </a>
-
-
-            <a href="{% url 'mes_histoires' %}">
-                📌 Mes histoires
-            </a>
-
-
-            <a href="{% url 'logout' %}">
-                🚪 Déconnexion
-            </a>
-
-
+            <a href="{% url 'histoires:mes_sauvegardes' %}">Mes sauvegardes</a>
+            <a href="#">Mon profil ({{ user.username }})</a>
+            <!-- CORRIGÉ : Utilisation du nom global sans préfixe -->
+            <a href="{% url 'deconnexion' %}">Déconnexion</a>
         {% else %}
-
-
-            <a href="{% url 'login' %}">
-                🔐 Connexion
-            </a>
-
-
-            <a href="{% url 'inscription' %}">
-                📝 Inscription
-            </a>
-
-
+            <!-- CORRIGÉ : Utilisation des noms globaux valides 'login' et 'inscription' -->
+            <a href="{% url 'login' %}">Connexion</a>
+            <a href="{% url 'inscription' %}">Inscription</a>
         {% endif %}
-
-
-
     </nav>
-
-
 </header>
 
-
-
-
-<main>
-
-
+<main class="container">
     {% block content %}
-
     {% endblock %}
-
-
 </main>
 
-
-
-<footer class="footer">
-
-
-    <p>
-        © Biblio - Partage d'histoires
-    </p>
-
-
+<footer>
+    <p>© {% now "Y" %} Ma Bibliothèque d'Histoires | Tous droits réservés</p>
 </footer>
 
-
-
 </body>
-
 </html>

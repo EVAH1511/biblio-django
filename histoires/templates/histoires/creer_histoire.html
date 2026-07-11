@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+
+<div class="container mt-5">
+    <div class="card shadow p-4">
+        <h2 class="text-center mb-4">
+            ✍️ Créer une nouvelle histoire
+        </h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="btn btn-primary w-100">
+                Publier l'histoire
+            </button>
+        </form>
+
+        <div class="text-center mt-3">
+<!-- Ligne 23 corrigée -->
+<a href="{% url 'histoires:liste_histoires' %}" class="btn btn-secondary">
+                Retour aux histoires
+            </a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+<h1>TEST PAGE CREER HISTOIRE</h1>

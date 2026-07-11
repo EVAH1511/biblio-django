@@ -1,40 +1,16 @@
 from django.contrib import admin
-from django.urls import path, include
-
-from django.conf import settings
-from django.conf.urls.static import static
-
-
+from django.urls import include, path
+from django.views.generic import RedirectView
 
 urlpatterns = [
-
-    # Administration Django
-    path(
-        "admin/",
-        admin.site.urls
-    ),
-
-
-    # Application histoires
-    path(
-        "",
-        include("histoires.urls")
-    ),
-
-
-    # Gestion des comptes utilisateurs
-    path(
-        "accounts/",
-        include("accounts.urls")
-    ),
-
+    path("admin/", admin.site.urls),
+    
+    # Inclusion globale de l'application accounts (sans namespace pour correspondre au template)
+    path("accounts/", include("accounts.urls")),
+    
+    # Inclusion de l'application histoires (avec son namespace histoires:)
+    path("histoires/", include("histoires.urls")),
+    
+    # Redirection automatique de la racine du site vers les histoires
+    path("", RedirectView.as_view(url="histoires/", permanent=True)),
 ]
-
-
-# Gestion des fichiers médias en développement
-if settings.DEBUG:
-
-    urlpatterns += static(
-        settings.MEDIA_URL,
-        document_root=settings.MEDIA_ROOT
-    )

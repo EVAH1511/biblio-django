@@ -1,10 +1,12 @@
 from django.urls import path
 from . import views
 
+app_name = "histoires"
+
 
 urlpatterns = [
 
-    # Accueil : liste des histoires
+    # Liste des histoires
     path(
         "",
         views.liste_histoires,
@@ -20,17 +22,9 @@ urlpatterns = [
     ),
 
 
-    # Histoires de l'utilisateur connecté
-    path(
-        "mes-histoires/",
-        views.mes_histoires,
-        name="mes_histoires"
-    ),
-
-
     # Détail d'une histoire
     path(
-        "<int:histoire_id>/",
+        "histoire/<int:id>/",
         views.detail_histoire,
         name="detail_histoire"
     ),
@@ -38,28 +32,40 @@ urlpatterns = [
 
     # Ajouter un chapitre
     path(
-        "<int:histoire_id>/chapitre/ajouter/",
+        "histoire/<int:id>/chapitre/",
         views.ajouter_chapitre,
         name="ajouter_chapitre"
     ),
 
 
-
-
-
-    # Like / retirer un like
+    # Ajouter un commentaire
     path(
-        "<int:histoire_id>/like/",
+        "histoire/<int:id>/commentaire/",
+        views.ajouter_commentaire,
+        name="ajouter_commentaire"
+    ),
+
+
+    # Like
+    path(
+        "histoire/<int:id>/like/",
         views.aimer_histoire,
         name="aimer_histoire"
     ),
 
 
-    # Sauvegarder / retirer une sauvegarde
+    # Sauvegarde
     path(
-        "<int:histoire_id>/sauvegarder/",
+        "histoire/<int:id>/sauvegarder/",
         views.sauvegarder_histoire,
         name="sauvegarder_histoire"
     ),
 
+
+    # Histoires sauvegardées
+    path(
+        "sauvegardes/",
+        views.mes_sauvegardes,
+        name="mes_sauvegardes"
+    ),
 ]

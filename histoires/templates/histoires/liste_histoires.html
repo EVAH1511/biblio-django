@@ -1,0 +1,98 @@
+{% extends "histoire/base.html" %}
+
+{% block title %}
+📚 Liste des histoires
+{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <h2>📖 Découvrez nos histoires</h2>
+    <p>
+        Explorez les histoires publiées par les utilisateurs de notre bibliothèque.
+    </p>
+
+    {% if user.is_authenticated %}
+        <a href="{% url 'histoires:creer_histoire' %}" class="btn">
+            ✍️ Créer une histoire
+        </a>
+    {% endif %}
+</section>
+
+<section class="histoires-container">
+
+    {% if histoires %}
+
+        {% for histoire in histoires %}
+
+        <article class="card">
+
+            <h3>
+                {{ histoire.titre }}
+            </h3>
+
+            <p class="auteur">
+                👤 Auteur :
+                {{ histoire.auteur.username }}
+            </p>
+
+            <p>
+                {{ histoire.contenu|default:histoire.description|truncatewords:30 }}
+            </p>
+
+            <p class="date">
+                📅 Publié le :
+                {{ histoire.date_creation|date:"d/m/Y" }}
+            </p>
+
+            <div class="actions">
+
+                <a href="{% url 'histoires:detail_histoire' histoire.id %}">
+                    📖 Lire
+                </a>
+
+                {% if user.is_authenticated %}
+
+                    <a href="{% url 'histoires:aimer_histoire' histoire.id %}">
+                        ❤️ J'aime
+                    </a>
+
+                    <a href="{% url 'histoires:sauvegarder_histoire' histoire.id %}">
+                        🔖 Sauvegarder
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        </article>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+
+            <h3>
+                😔 Aucune histoire disponible
+            </h3>
+
+            <p>
+                Soyez le premier à publier une histoire.
+            </p>
+
+            {% if user.is_authenticated %}
+
+            <a href="{% url 'histoires:creer_histoire' %}" class="btn">
+                Créer une histoire
+            </a>
+
+            {% endif %}
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

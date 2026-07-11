@@ -8,6 +8,8 @@ from .models import (
 
 
 
+# Formulaire de création d'une histoire
+
 class HistoireForm(forms.ModelForm):
 
     class Meta:
@@ -17,21 +19,30 @@ class HistoireForm(forms.ModelForm):
         fields = [
             "titre",
             "description",
+            "image",
         ]
 
         widgets = {
 
             "titre": forms.TextInput(
                 attrs={
-                    "placeholder": "Titre de l'histoire",
-                    "class": "form-control"
+                    "class": "form-control",
+                    "placeholder": "Titre de l'histoire"
                 }
             ),
 
+
             "description": forms.Textarea(
                 attrs={
-                    "placeholder": "Décrivez votre histoire...",
-                    "rows": 6,
+                    "class": "form-control",
+                    "placeholder": "Résumé de votre histoire",
+                    "rows": 5
+                }
+            ),
+
+
+            "image": forms.ClearableFileInput(
+                attrs={
                     "class": "form-control"
                 }
             ),
@@ -41,6 +52,8 @@ class HistoireForm(forms.ModelForm):
 
 
 
+
+# Formulaire pour ajouter un chapitre
 
 class ChapitreForm(forms.ModelForm):
 
@@ -50,6 +63,7 @@ class ChapitreForm(forms.ModelForm):
 
         fields = [
             "titre",
+            "numero",
             "contenu",
         ]
 
@@ -58,16 +72,25 @@ class ChapitreForm(forms.ModelForm):
 
             "titre": forms.TextInput(
                 attrs={
-                    "placeholder": "Titre du chapitre",
-                    "class": "form-control"
+                    "class": "form-control",
+                    "placeholder": "Titre du chapitre"
                 }
             ),
 
+
+            "numero": forms.NumberInput(
+                attrs={
+                    "class": "form-control",
+                    "min": 1
+                }
+            ),
+
+
             "contenu": forms.Textarea(
                 attrs={
-                    "placeholder": "Écrivez le contenu du chapitre...",
-                    "rows": 10,
-                    "class": "form-control"
+                    "class": "form-control",
+                    "placeholder": "Écrire le contenu du chapitre",
+                    "rows": 10
                 }
             ),
 
@@ -77,11 +100,14 @@ class ChapitreForm(forms.ModelForm):
 
 
 
+# Formulaire de commentaire
+
 class CommentaireForm(forms.ModelForm):
 
     class Meta:
 
         model = Commentaire
+
 
         fields = [
             "contenu",
@@ -92,9 +118,9 @@ class CommentaireForm(forms.ModelForm):
 
             "contenu": forms.Textarea(
                 attrs={
+                    "class": "form-control",
                     "placeholder": "Écrire un commentaire...",
-                    "rows": 4,
-                    "class": "form-control"
+                    "rows": 4
                 }
             ),
 

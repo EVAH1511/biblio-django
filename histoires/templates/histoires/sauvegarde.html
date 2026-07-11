@@ -1,0 +1,45 @@
+{% extends "histoires/base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>📚 Mes Histoires Sauvegardées</h2>
+        <a href="{% url 'histoires:liste_histoires' %}" class="btn btn-secondary">
+            Retour aux histoires
+        </a>
+    </div>
+
+    {% if sauvegardes %}
+        <div class="row">
+            {% for sauvegarde in sauvegardes %}
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        {% if sauvegarde.histoire.image %}
+                            <img src="{{ sauvegarde.histoire.image.url }}" class="card-img-top" alt="{{ sauvegarde.histoire.titre }}" style="height: 200px; object-fit: cover;">
+                        {% endif %}
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">{{ sauvegarde.histoire.titre }}</h5>
+                            <p class="card-text text-muted small">Par {{ sauvegarde.histoire.auteur.username }}</p>
+                            <p class="card-text text-truncate">{{ sauvegarde.histoire.description }}</p>
+                            <div class="mt-auto">
+                                <a href="{% url 'histoires:detail_histoire' sauvegarde.histoire.id %}" class="btn btn-primary w-100">
+                                    Lire l'histoire
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="text-center my-5 py-5 card shadow-sm">
+            <div class="card-body">
+                <p class="text-muted fs-4">Vous n'avez pas encore sauvegardé d'histoires.</p>
+                <a href="{% url 'histoires:liste_histoires' %}" class="btn btn-primary mt-3">
+                    Parcourir le catalogue
+                </a>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

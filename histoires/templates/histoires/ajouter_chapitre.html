@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Ajouter un chapitre{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow p-4">
+                <h2 class="mb-3">📖 Ajouter un chapitre</h2>
+                <p class="text-muted fs-5">
+                    Histoire : <strong class="text-dark">{{ histoire.titre }}</strong>
+                </p>
+
+                <form method="POST" class="mt-4">
+                    {% csrf_token %}
+                    
+                    {{ form.as_p }}
+
+                    <button type="submit" class="btn btn-primary w-100 mt-3">
+                        Publier le chapitre
+                    </button>
+                </form>
+
+                <div class="text-center mt-4">
+                    <a href="{% url 'histoires:detail_histoire' histoire.id %}" class="btn btn-secondary">
+                        ← Retour à l'histoire
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
