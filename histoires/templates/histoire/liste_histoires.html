@@ -1,26 +1,53 @@
-{% extends 'histoire/base.html' %}
+{% extends 'histoires/base.html' %}
+
 
 {% block title %}
-Les histoires
+Accueil
 {% endblock %}
 
+
+
 {% block content %}
-<div class="container">
-    <h2>?? Liste des histoires disponibles</h2>
-    
-    {% if histoires %}
-        <ul>
-        {% for histoire in histoires %}
-            <li>
-                <strong>{{ histoire.titre }}</strong> - par {{ histoire.auteur.username }}
-                <br>
-                <a href="{% url 'detail_histoire' histoire.id %}">Lire l'histoire</a>
-            </li>
-            <br>
-        {% endfor %}
-        </ul>
-    {% else %}
-        <p>Aucune histoire disponible pour le moment.</p>
-    {% endif %}
+
+
+<h1>📚 Toutes les histoires</h1>
+
+
+<div class="cartes">
+
+
+{% for histoire in histoires %}
+
+
+<div class="card">
+
+
+<h2>{{ histoire.titre }}</h2>
+
+<p>
+{{ histoire.description }}
+</p>
+
+
+<a href="{% url 'histoires:detail_histoire' histoire.id %}">
+Voir l'histoire
+</a>
+
+
+
 </div>
+
+
+{% empty %}
+
+
+<p>Aucune histoire disponible.</p>
+
+
+{% endfor %}
+
+
+</div>
+
+
 {% endblock %}

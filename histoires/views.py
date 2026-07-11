@@ -8,6 +8,7 @@ def liste_histoires(request):
     context = {
         "histoires": histoires
     }
+    # CORRIGÉ : Assure l'utilisation du sous-dossier au pluriel
     return render(request, "histoires/liste_histoires.html", context)
 
 @login_required
@@ -21,12 +22,14 @@ def creer_histoire(request):
             return redirect("histoires:liste_histoires")
     else:
         form = HistoireForm()
+    # CORRIGÉ : Assure l'utilisation du sous-dossier au pluriel
     return render(request, "histoires/creer_histoire.html", {"form": form})
 
 def detail_histoire(request, id):
     histoire = get_object_or_404(Histoire, id=id)
     chapitres = Chapitre.objects.filter(histoire=histoire)
     commentaires = Commentaire.objects.filter(histoire=histoire)
+    # CORRIGÉ : Pointe précisément vers le dossier au pluriel avec s
     return render(
         request,
         "histoires/detail_histoire.html",
@@ -49,6 +52,7 @@ def ajouter_chapitre(request, id):
             return redirect("histoires:detail_histoire", id=id)
     else:
         form = ChapitreForm()
+    # CORRIGÉ : Assure l'utilisation du sous-dossier au pluriel
     return render(request, "histoires/ajouter_chapitre.html", {"form": form, "histoire": histoire})
 
 @login_required
@@ -80,4 +84,5 @@ def sauvegarder_histoire(request, id):
 @login_required
 def mes_sauvegardes(request):
     sauvegardes = HistoireSauvegardee.objects.filter(utilisateur=request.user)
+    # CORRIGÉ : Assure l'utilisation du sous-dossier au pluriel
     return render(request, "histoires/sauvegardes.html", {"sauvegardes": sauvegardes})

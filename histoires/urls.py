@@ -6,7 +6,9 @@ app_name = "histoires"
 
 urlpatterns = [
 
-    # Liste des histoires
+    # ==========================
+    # ACCUEIL : Liste des histoires
+    # ==========================
     path(
         "",
         views.liste_histoires,
@@ -14,7 +16,9 @@ urlpatterns = [
     ),
 
 
-    # Créer une histoire
+    # ==========================
+    # CREER UNE HISTOIRE
+    # ==========================
     path(
         "creer/",
         views.creer_histoire,
@@ -22,7 +26,9 @@ urlpatterns = [
     ),
 
 
-    # Détail d'une histoire
+    # ==========================
+    # DETAIL D'UNE HISTOIRE
+    # ==========================
     path(
         "histoire/<int:id>/",
         views.detail_histoire,
@@ -30,7 +36,9 @@ urlpatterns = [
     ),
 
 
-    # Ajouter un chapitre
+    # ==========================
+    # AJOUTER UN CHAPITRE
+    # ==========================
     path(
         "histoire/<int:id>/chapitre/",
         views.ajouter_chapitre,
@@ -38,7 +46,9 @@ urlpatterns = [
     ),
 
 
-    # Ajouter un commentaire
+    # ==========================
+    # AJOUTER UN COMMENTAIRE
+    # ==========================
     path(
         "histoire/<int:id>/commentaire/",
         views.ajouter_commentaire,
@@ -46,7 +56,9 @@ urlpatterns = [
     ),
 
 
-    # Like
+    # ==========================
+    # AIMER UNE HISTOIRE
+    # ==========================
     path(
         "histoire/<int:id>/like/",
         views.aimer_histoire,
@@ -54,7 +66,9 @@ urlpatterns = [
     ),
 
 
-    # Sauvegarde
+    # ==========================
+    # SAUVEGARDER UNE HISTOIRE
+    # ==========================
     path(
         "histoire/<int:id>/sauvegarder/",
         views.sauvegarder_histoire,
@@ -62,10 +76,13 @@ urlpatterns = [
     ),
 
 
-    # Histoires sauvegardées
+    # ==========================
+    # MES HISTOIRES SAUVEGARDEES
+    # ==========================
     path(
         "sauvegardes/",
         views.mes_sauvegardes,
         name="mes_sauvegardes"
     ),
+
 ]

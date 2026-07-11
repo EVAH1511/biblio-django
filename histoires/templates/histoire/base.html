@@ -1,43 +1,158 @@
 {% load static %}
+
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Ma Bibliothèque d'Histoires{% endblock %}</title>
+
+    <title>
+        {% block title %}
+        Ma Bibliothèque d'Histoires
+        {% endblock %}
+    </title>
+
+
     <link rel="stylesheet" href="{% static 'histoires/css/style.css' %}">
-    <link rel="preconnect" href="https://googleapis.com">
-    <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+
 </head>
+
+
 <body>
 
+
 <header class="navbar">
-    <div class="logo">📖 Ma Bibliothèque</div>
+
+
+    <div class="logo">
+        📖 Ma Bibliothèque
+    </div>
+
+
+
     <nav>
-        <!-- Utilisation du namespace 'histoires:' -->
-        <a href="{% url 'histoires:liste_histoires' %}">Accueil</a>
-        <a href="{% url 'histoires:creer_histoire' %}">Créer une histoire</a>
-        
+
+
+        <a href="{% url 'histoires:liste_histoires' %}">
+            🏠 Accueil
+        </a>
+
+
+        <a href="{% url 'histoires:creer_histoire' %}">
+            ✍️ Créer
+        </a>
+
+
+
         {% if user.is_authenticated %}
-            <a href="{% url 'histoires:mes_sauvegardes' %}">Mes sauvegardes</a>
-            <a href="#">Mon profil ({{ user.username }})</a>
-            <a href="{% url 'deconnexion' %}">Déconnexion</a>
+
+
+            <a href="{% url 'histoires:mes_sauvegardes' %}">
+                ⭐ Sauvegardes
+            </a>
+
+
+            <a href="{% url 'histoires:profil' %}">
+                👤 Profil
+            </a>
+
+
+            <a href="{% url 'logout' %}">
+                🚪 Déconnexion
+            </a>
+
+
+
         {% else %}
-            <a href="{% url 'login' %}">Connexion</a>
-            <a href="{% url 'inscription' %}">Inscription</a>
+
+
+            <a href="{% url 'login' %}">
+                🔐 Connexion
+            </a>
+
+
+            <a href="{% url 'inscription' %}">
+                📝 Inscription
+            </a>
+
+
+
         {% endif %}
+
+
     </nav>
+
+
 </header>
 
+
+
+
+<!-- Messages Django -->
+
+{% if messages %}
+
+<div class="messages">
+
+{% for message in messages %}
+
+<div class="alert">
+
+{{ message }}
+
+</div>
+
+
+{% endfor %}
+
+
+</div>
+
+{% endif %}
+
+
+
+
+
+
 <main class="container">
-    {% block content %}
-    {% endblock %}
+
+
+{% block content %}
+
+{% endblock %}
+
+
 </main>
 
+
+
+
+
+
 <footer>
-    <p>© {% now "Y" %} Ma Bibliothèque d'Histoires | Tous droits réservés</p>
+
+<p>
+© {% now "Y" %} Ma Bibliothèque d'Histoires
+</p>
+
 </footer>
 
+
+
+
+<script src="{% static 'histoires/js/script.js' %}"></script>
+
+
 </body>
+
 </html>
